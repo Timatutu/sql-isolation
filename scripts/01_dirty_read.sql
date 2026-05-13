@@ -1,0 +1,23 @@
+DROP TABLE IF EXISTS accounts;
+CREATE TABLE accounts (
+    id      INT PRIMARY KEY,
+    owner   VARCHAR(50)    NOT NULL,
+    balance DECIMAL(12, 2) NOT NULL
+);
+INSERT INTO accounts (id, owner, balance) VALUES
+    (1, 'Alice', 1000.00),
+    (2, 'Bob',    500.00);
+
+
+SET SESSION TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 700 WHERE id = 1;
+ROLLBACK;
+
+
+
+SET SESSION TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+START TRANSACTION;
+SELECT balance FROM accounts WHERE id = 1;
+COMMIT;
+
